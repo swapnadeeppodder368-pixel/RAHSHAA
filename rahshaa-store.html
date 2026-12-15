@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rahshaa</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.13"></script>
+<style type="text/tailwindcss">
+@theme{--font-sans:"Plus Jakarta Sans",system-ui,sans-serif;--color-ink:#1c1c1a;--color-paper:#faf9f6;--color-sage:#56705a;--color-sand:#efece4}
+@layer base{html{scroll-behavior:smooth}button{cursor:pointer}:focus-visible{outline:2px solid var(--color-sage);outline-offset:2px}}
+@layer components{
+ .btn{@apply rounded-full bg-sage px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110}
+ .wrap{@apply mx-auto max-w-6xl px-4}
+ .field{@apply w-full rounded-lg border border-black/15 bg-white px-3 py-2.5 text-sm text-ink}
+}
+</style>
+</head>
+<body class="bg-paper font-sans text-ink antialiased">
+
+<div class="bg-ink px-4 py-2 text-center text-xs font-medium text-white">Free express shipping over ₹1,999 · Limited-time bundle: 10% off when you mix 2 categories</div>
+
+<header class="sticky top-0 z-20 border-b border-black/10 bg-paper/95 backdrop-blur">
+ <div class="wrap flex flex-wrap items-center gap-x-6 gap-y-2 py-3">
+  <a href="#" class="text-xl font-extrabold tracking-[.2em]">RAHSHAA</a>
+  <nav id="nav" class="order-3 flex w-full gap-5 overflow-x-auto text-sm md:order-none md:w-auto"></nav>
+  <input id="search" type="search" placeholder="Search products" aria-label="Search products" class="field ml-auto !w-36 !rounded-full sm:!w-56">
+  <button id="openCart" class="rounded-full border border-ink px-4 py-2 text-sm font-semibold">Cart <span id="count" class="ml-1 inline-block min-w-5 rounded-full bg-sage px-1.5 text-xs leading-5 text-white">0</span></button>
+ </div>
+</header>
+
+<section class="wrap grid items-center gap-8 py-12 md:grid-cols-2 md:py-20">
+ <div>
+  <h1 class="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">Everyday pieces, chosen with care.</h1>
+  <p class="mt-5 max-w-md text-lg text-black/65">Fashion, tech and skincare that work together, from your morning routine to your desk.</p>
+  <a href="#shop" class="btn mt-8 inline-block">Shop Bestsellers</a>
+ </div>
+ <div class="grid grid-cols-2 gap-3">
+  <div class="row-span-2 min-h-80 overflow-hidden rounded-2xl bg-sand"><img class="h-full w-full object-cover" alt="Clothing store interior" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=900&q=80" onerror="this.remove()"></div>
+  <div class="aspect-square overflow-hidden rounded-2xl bg-sand"><img class="h-full w-full object-cover" alt="Wireless headphones" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" onerror="this.remove()"></div>
+  <div class="aspect-square overflow-hidden rounded-2xl bg-sand"><img class="h-full w-full object-cover" alt="Skincare serum" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80" onerror="this.remove()"></div>
+ </div>
+</section>
+
+<section class="border-y border-black/10 bg-white"><div id="trust" class="wrap grid grid-cols-2 gap-4 py-5 text-sm font-semibold md:grid-cols-4"></div></section>
+
+<main id="shop" class="wrap scroll-mt-28 py-14">
+ <h2 class="text-3xl font-bold tracking-tight">Bestsellers</h2>
+ <div id="tabs" class="mt-5 flex flex-wrap gap-2"></div>
+ <div id="grid" class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+</main>
+
+<section class="bg-sand py-14"><div class="wrap">
+ <h2 class="text-3xl font-bold tracking-tight">From our customers</h2>
+ <div id="reviews" class="mt-6 grid gap-4 md:grid-cols-3"></div>
+</div></section>
+
+<footer class="bg-ink py-12 text-white"><div class="wrap grid gap-10 md:grid-cols-2">
+ <div>
+  <h3 class="text-lg font-bold">Get 10% off your first order</h3>
+  <form id="news" class="mt-4 flex max-w-sm gap-2"><input required type="email" placeholder="Email address" aria-label="Email address" class="field"><button class="btn shrink-0">Sign up</button></form>
+  <p id="newsMsg" class="mt-2 text-sm text-white/70" aria-live="polite"></p>
+ </div>
+ <div class="md:justify-self-end">
+  <div class="flex flex-wrap gap-5 text-sm"><button data-info="track">Track Order</button><button data-info="returns">Return Policy</button><button data-info="privacy">Privacy Policy</button></div>
+  <div class="mt-5 flex flex-wrap gap-2 text-xs font-semibold"><span class="rounded border border-white/30 px-3 py-1">Visa</span><span class="rounded border border-white/30 px-3 py-1">Mastercard</span><span class="rounded border border-white/30 px-3 py-1">PayPal</span><span class="rounded border border-white/30 px-3 py-1">Apple Pay</span></div>
+  <p class="mt-5 text-xs text-white/60">Preview store with sample products. No payment is taken and no order is sent.</p>
+ </div>
+</div></footer>
+
+<dialog id="cart" class="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-paper p-0 text-ink backdrop:bg-black/50">
+ <div class="flex h-full flex-col">
+  <div class="flex items-center justify-between border-b border-black/10 p-4"><h2 class="text-lg font-bold">Your cart</h2><button data-close class="text-sm underline">Close</button></div>
+  <div class="p-4"><p id="shipMsg" class="text-sm font-medium"></p><div class="mt-2 h-2 rounded-full bg-sand"><div id="bar" class="h-2 rounded-full bg-sage transition-all"></div></div></div>
+  <div class="flex-1 overflow-y-auto px-4">
+   <div id="lines"></div>
+   <form id="checkout" class="my-4 grid gap-2" hidden>
+    <input id="cname" required class="field" placeholder="Full name" aria-label="Full name">
+    <input id="phone" required type="tel" class="field" placeholder="Phone number" aria-label="Phone number">
+    <textarea id="addr" required class="field" rows="2" placeholder="Address and PIN code" aria-label="Address and PIN code"></textarea>
+    <button class="btn">Prepare order summary</button>
+   </form>
+   <div id="done" class="my-4" hidden><pre id="summary" class="whitespace-pre-wrap rounded-lg bg-sand p-3 text-sm"></pre><p class="mt-2 text-sm">This is a preview. The order has not been sent and nothing was charged.</p></div>
+  </div>
+  <div class="space-y-1 border-t border-black/10 p-4 text-sm">
+   <div class="flex justify-between"><span>Subtotal</span><span id="sub"></span></div>
+   <div class="flex justify-between text-sage"><span>Bundle discount</span><span id="disc"></span></div>
+   <div class="flex justify-between text-base font-bold"><span>Total before shipping</span><span id="total"></span></div>
+   <button id="start" class="btn mt-3 w-full">Checkout</button>
+  </div>
+ </div>
+</dialog>
+
+<dialog id="info" class="m-auto w-[min(28rem,92%)] rounded-2xl p-6 backdrop:bg-black/50"><h2 id="infoTitle" class="text-lg font-bold"></h2><p id="infoText" class="mt-2 text-sm"></p><button data-close class="btn mt-5">Close</button></dialog>
+
+<script>
+const FREE_SHIP=1999, BUNDLE=0.10;
+// Edit your products here. Use "was" only if the item really sold at that price.
+// Add real ratings as ratings:[5,4,5] and the stars and count appear automatically.
+const P=[
+ ["Heavyweight Cotton Tee","Fashion",999,1299,"1521572163474-6864f9cf17ab"],
+ ["Leather Everyday Bag","Fashion",2499,3199,"1548036328-c9fa89d128fa"],
+ ["Classic Sunglasses","Fashion",1199,1599,"1572635196237-14b3f281503f"],
+ ["Wireless Headphones","Electronics",3499,4499,"1505740420928-5e560c06d30e"],
+ ["Minimal Smartwatch","Electronics",2999,3999,"1523275335684-37898b6baf30"],
+ ["Portable Speaker","Electronics",1799,2299,"1608043152269-423dbba4e7e1"],
+ ["Glow Face Serum","Skincare",799,999,"1620916566398-39f1143ab7be"],
+ ["Hydrating Cream","Skincare",699,899,"1556228720-195a672e8a03"],
+ ["Daily Routine Set","Skincare",1599,2099,"1556228578-8c89e6adf883"]
+].map(([name,cat,price,was,img])=>({name,cat,price,was,img,ratings:[]}));
+// Add only real reviews: {name:"", text:"", verified:true}
+const REVIEWS=[];
+const CATS=["All","Fashion","Electronics","Skincare"];
+const $=id=>document.getElementById(id), rs=n=>"₹"+n.toLocaleString("en-IN");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let cat="All", q="", cart={};
+try{const saved=JSON.parse(localStorage.getItem("rahshaa-cart"))||{};for(const i in saved)if(P[i]&&saved[i]>0)cart[i]=saved[i]}catch{}
+
+const stars=r=>{if(!r.length)return "☆☆☆☆☆ No reviews yet";const a=r.reduce((x,y)=>x+y,0)/r.length,f=Math.round(a);return "★".repeat(f)+"☆".repeat(5-f)+` ${a.toFixed(1)} (${r.length})`};
+
+function shop(){
+ $("nav").innerHTML=CATS.map(c=>`<a href="#shop" data-cat="${c}" class="${c==cat?"font-bold text-sage":""}">${c}</a>`).join("");
+ $("tabs").innerHTML=CATS.map(c=>`<button data-cat="${c}" aria-pressed="${c==cat}" class="rounded-full border px-4 py-2 text-sm font-semibold ${c==cat?"border-ink bg-ink text-white":"border-black/15"}">${c}</button>`).join("");
+ const list=P.map((p,i)=>[p,i]).filter(([p])=>(cat=="All"||p.cat==cat)&&(p.name+" "+p.cat).toLowerCase().includes(q));
+ $("grid").innerHTML=list.map(([p,i])=>`<article class="group overflow-hidden rounded-2xl bg-white shadow-sm">
+  <div class="relative aspect-[4/5] bg-sand"><span class="absolute inset-0 grid place-items-center p-4 text-center text-sm text-black/50">${p.name}</span><img loading="lazy" alt="${p.name}" onerror="this.remove()" class="relative h-full w-full object-cover transition group-hover:scale-105" src="https://images.unsplash.com/photo-${p.img}?auto=format&fit=crop&w=700&q=80"></div>
+  <div class="relative bg-white p-4"><p class="text-xs text-black/55">${p.cat}</p><h3 class="font-semibold">${p.name}</h3><p class="mt-1 text-xs text-black/55">${stars(p.ratings)}</p>
+  <p class="mt-2"><b>${rs(p.price)}</b> <s class="text-sm text-black/45">${rs(p.was)}</s></p><button data-add="${i}" class="btn mt-3 w-full">Add to Cart</button></div></article>`).join("")||'<p class="col-span-full">No products match your search. Try another word.</p>';
+}
+
+function totals(){
+ const ids=Object.keys(cart), sub=ids.reduce((a,i)=>a+P[i].price*cart[i],0);
+ const disc=new Set(ids.map(i=>P[i].cat)).size>1?Math.round(sub*BUNDLE):0;
+ return {ids,sub,disc,total:sub-disc};
+}
+
+function draw(){
+ const {ids,sub,disc,total}=totals();
+ $("count").textContent=ids.reduce((a,i)=>a+cart[i],0);
+ $("lines").innerHTML=ids.map(i=>`<div class="flex items-center justify-between gap-3 border-b border-black/10 py-3 text-sm"><div><p class="font-semibold">${P[i].name}</p><p>${rs(P[i].price*cart[i])}</p></div><div class="flex items-center gap-3"><button data-qty="${i}" data-d="-1" aria-label="Decrease ${P[i].name}" class="size-8 rounded-full border">−</button><span>${cart[i]}</span><button data-qty="${i}" data-d="1" aria-label="Increase ${P[i].name}" class="size-8 rounded-full border">+</button></div></div>`).join("")||'<p class="py-6 text-sm">Your cart is empty.</p>';
+ $("sub").textContent=rs(sub);$("disc").textContent="−"+rs(disc);$("total").textContent=rs(total);
+ $("bar").style.width=Math.min(100,total/FREE_SHIP*100)+"%";
+ $("shipMsg").textContent=total>=FREE_SHIP?"You've unlocked free express shipping.":`Add ${rs(FREE_SHIP-total)} more for free express shipping.`;
+ $("start").hidden=!ids.length;$("checkout").hidden=true;$("done").hidden=true;
+ try{localStorage.setItem("rahshaa-cart",JSON.stringify(cart))}catch{}
+}
+
+const INFO={track:["Track Order","Tracking is not connected yet. Add your courier's tracking link here."],returns:["Return Policy","30-day money-back guarantee. Add your conditions and refund steps here."],privacy:["Privacy Policy","Add how you collect, use and delete customer data."]};
+
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-cat],[data-add],[data-qty],[data-info],[data-close]"); if(!t)return;
+ const d=t.dataset;
+ if(d.cat){cat=d.cat;shop()}
+ if(d.add){cart[d.add]=(cart[d.add]||0)+1;draw();$("cart").showModal()}
+ if(d.qty){cart[d.qty]+=+d.d;if(cart[d.qty]<1)delete cart[d.qty];draw()}
+ if(d.info){[$("infoTitle").textContent,$("infoText").textContent]=INFO[d.info];$("info").showModal()}
+ if("close" in d)t.closest("dialog").close();
+});
+$("openCart").onclick=()=>$("cart").showModal();
+$("search").oninput=e=>{q=e.target.value.trim().toLowerCase();shop()};
+$("start").onclick=()=>{$("checkout").hidden=false;$("start").hidden=true;$("cname").focus()};
+$("checkout").onsubmit=e=>{e.preventDefault();const {ids,total}=totals();
+ $("summary").textContent=ids.map(i=>`${P[i].name} × ${cart[i]} = ${rs(P[i].price*cart[i])}`).join("\n")+`\nTotal before shipping: ${rs(total)}\n\n${$("cname").value}\n${$("phone").value}\n${$("addr").value}`;
+ $("checkout").hidden=true;$("done").hidden=false};
+$("news").onsubmit=e=>{e.preventDefault();$("newsMsg").textContent="Preview only: your email was not saved. Connect an email service to collect sign-ups."};
+
+$("trust").innerHTML=[["🚚","Free Express Shipping"],["↩","30-Day Money-Back Guarantee"],["💬","24/7 Customer Support"],["🔒","Secure Checkout"]].map(([i,t])=>`<div class="flex items-center gap-2"><span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-full bg-sand">${i}</span>${t}</div>`).join("");
+$("reviews").innerHTML=REVIEWS.length?REVIEWS.map(r=>`<figure class="rounded-2xl bg-white p-5"><blockquote class="text-sm">${esc(r.text)}</blockquote><figcaption class="mt-3 text-sm font-semibold">${esc(r.name)} ${r.verified?'<span class="ml-2 text-xs text-sage">✓ Verified buyer</span>':""}</figcaption></figure>`).join(""):[1,2,3].map(()=>'<div class="rounded-2xl border border-dashed border-black/25 p-5 text-sm text-black/55">Review space. A real customer review will appear here.</div>').join("");
+shop();draw();
+</script>
+</body>
+</html>
